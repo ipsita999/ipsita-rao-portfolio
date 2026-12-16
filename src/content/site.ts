@@ -112,6 +112,13 @@ export const mostRecently = {
   summary: 'Student portal, campus mobile app and Salesforce systems',
 };
 
+/** The contact section near the bottom of the page. */
+export const contact = {
+  label: 'Contact',
+  heading: "Let's work together.",
+  text: "I'm open to full-stack and frontend roles in New York City or remote. Email is the best way to reach me.",
+};
+
 /* ------------------------------------------------------------------ */
 /* Projects                                                            */
 /* ------------------------------------------------------------------ */

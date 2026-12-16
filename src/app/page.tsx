@@ -1,6 +1,7 @@
 import Backdrop from '@/components/background/Backdrop';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
+import Contact from '@/components/home/Contact';
 import Hero from '@/components/home/Hero';
 import Projects from '@/components/home/Projects';
 import styles from './page.module.css';
@@ -19,6 +20,7 @@ export default function Home() {
       <main>
         <Hero />
         <Projects />
+        <Contact />
       </main>
       <Footer />
     </div>

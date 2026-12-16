@@ -2,17 +2,17 @@ import { profile } from '@/content/site';
 import TextLink from '@/components/ui/TextLink';
 import styles from './Footer.module.css';
 
+/** A quiet sign-off. Contact details live in the Contact section above. */
 export default function Footer() {
+  // Uses the year the site was built; every push to Vercel rebuilds it.
+  const year = new Date().getFullYear();
+
   return (
-    <footer id="contact" className={styles.footer}>
-      <p className={styles.title}>
-        Let&apos;s work <em>together.</em>
+    <footer className={styles.footer}>
+      <p className={styles.signoff}>
+        © {year} {profile.name}
       </p>
-      <div className={styles.links}>
-        <TextLink href={`mailto:${profile.email}`}>Email</TextLink>
-        <TextLink href={profile.linkedinUrl}>LinkedIn</TextLink>
-        <TextLink href={profile.githubUrl}>GitHub</TextLink>
-      </div>
+      <TextLink href="#top">Back to top ↑</TextLink>
     </footer>
   );
 }
