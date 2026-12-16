@@ -115,8 +115,10 @@ export const mostRecently = {
 /** The contact section near the bottom of the page. */
 export const contact = {
   label: 'Contact',
-  heading: "Let's work together.",
-  text: "I'm open to full-stack and frontend roles in New York City or remote. Email is the best way to reach me.",
+  /** The heading is split so the last part can be set in italics. */
+  heading: "Let's work",
+  headingEmphasis: 'together.',
+  text: "I'm open to full-stack and frontend roles in New York City or remote. Send a note here, or reach me directly.",
 };
 
 /* ------------------------------------------------------------------ */

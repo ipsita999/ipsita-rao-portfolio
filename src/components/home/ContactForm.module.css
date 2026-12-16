@@ -1,0 +1,131 @@
+.form {
+  display: grid;
+  gap: 18px;
+  padding-top: 8px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+/* The label text sits above its field as a small uppercase caption. */
+.field {
+  display: grid;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgb(var(--ink-rgb) / 0.65);
+}
+
+/* Underline-only fields, so the form sits lightly on the background. */
+.field input,
+.field textarea {
+  width: 100%;
+  padding: 12px 2px;
+  border: 0;
+  border-bottom: 1.5px solid rgb(var(--ink-rgb) / 0.35);
+  border-radius: 0;
+  background: transparent;
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 16px; /* 16px stops iPhones from zooming in when a field is tapped */
+  letter-spacing: 0;
+  text-transform: none;
+  resize: vertical;
+  transition: border-color 0.2s;
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: rgb(var(--ink-rgb) / 0.4);
+}
+
+.field input:focus,
+.field textarea:focus {
+  outline: none;
+  border-bottom-color: var(--accent);
+}
+
+/* Moves the spam-trap field off screen without display: none,
+   which some bots know to skip. */
+.trap {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  margin-top: 6px;
+}
+
+.submit {
+  padding: 15px 28px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.submit:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.error {
+  flex: 1 1 240px;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--error);
+}
+
+/* ---- After sending ------------------------------------------------ */
+
+.sent {
+  padding: 28px 0;
+  border-top: 1.5px solid var(--accent);
+}
+
+.sentTitle {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 32px;
+  line-height: 1.1;
+}
+
+.sentText {
+  margin: 10px 0 0;
+  font-size: 15px;
+  color: rgb(var(--ink-rgb) / 0.75);
+}
+
+.textButton {
+  margin-top: 18px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+@media (max-width: 560px) {
+  .row {
+    grid-template-columns: 1fr;
+  }
+}

@@ -43,6 +43,7 @@
   --accent2: #b07f27;
   --accent3: #9a2f4a;
   --accent4: #4f7b5a;
+  --error: #9a2f4a;
 
   /* Buttons */
   --strong-bg: #1e1418; /* Resume button */
@@ -96,6 +97,7 @@
   --accent2: #ff8fbf;
   --accent3: #aeb8ff;
   --accent4: #f3e38a;
+  --error: #ff8fbf;
 
   --strong-bg: #eef2ff;
   --strong-text: #1e1418;

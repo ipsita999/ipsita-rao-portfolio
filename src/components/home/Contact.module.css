@@ -1,118 +1,75 @@
+/* Contact info on the left, form on the right, directly on the page background. */
 .section {
   position: relative;
   z-index: 3;
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 60px;
+  align-items: start;
   max-width: var(--page-width);
   margin: 0 auto;
-  padding: 0 40px 80px;
-}
-
-/* "div." raises specificity so this padding wins over the base tile padding. */
-div.panel {
-  display: grid;
-  grid-template-columns: 1.2fr 1fr;
-  gap: 48px;
-  align-items: center;
-  padding: 44px 40px;
-}
-
-.panel .label {
-  opacity: 0.55;
+  padding: 90px 40px;
+  border-top: 1px solid rgb(var(--ink-rgb) / 0.25);
 }
 
 .heading {
-  margin: 12px 0 0;
+  margin: 14px 0 0;
   font-family: var(--font-serif);
-  font-size: 56px;
+  font-size: 72px;
   font-weight: 400;
   line-height: 1;
 }
 
+.heading em {
+  color: var(--accent);
+}
+
 .text {
-  max-width: 460px;
-  margin: 16px 0 0;
+  max-width: 420px;
+  margin: 18px 0 0;
   font-size: 16px;
   line-height: 1.65;
-  color: rgb(var(--panel-rgb) / 0.8);
+  color: rgb(var(--ink-rgb) / 0.78);
 }
 
-/* ---- Email and links ---------------------------------------------- */
-
-.email {
-  margin: 0;
-  font-family: var(--font-serif);
-  font-size: 30px;
-  line-height: 1.2;
-  overflow-wrap: anywhere;
-}
-
-.emailButtons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 18px;
-}
-
-.primaryButton,
-.secondaryButton {
-  padding: 13px 22px;
-  border-radius: 4px;
-  font-size: 14px;
-  font-weight: 600;
-  white-space: nowrap;
-  cursor: pointer;
-}
-
-.primaryButton {
-  border: 0;
-  background: var(--accent);
-  color: var(--on-accent);
-}
-
-.secondaryButton {
-  border: 1.5px solid rgb(var(--panel-rgb) / 0.5);
-  background: transparent;
-  color: var(--panel-text);
-}
-
+/* Email, LinkedIn, GitHub and Resume, each with a colored square. */
 .links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 24px;
-  margin: 26px 0 0;
-  padding: 18px 0 0;
+  display: grid;
+  gap: 12px;
+  margin: 28px 0 0;
+  padding: 0;
   list-style: none;
-  border-top: 1px solid rgb(var(--panel-rgb) / 0.15);
-  font-size: 14px;
-  font-weight: 700;
+  font-size: 15px;
+  font-weight: 600;
 }
 
-.links a {
-  display: inline-flex;
-  gap: 6px;
-  color: var(--panel-link);
+.links li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 30px;
 }
 
-.links a:hover {
-  text-decoration: underline;
-  text-underline-offset: 4px;
+.dot {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
 }
 
 @media (max-width: 760px) {
   .section {
-    padding: 0 20px 60px;
-  }
-
-  div.panel {
     grid-template-columns: 1fr;
-    gap: 28px;
-    padding: 26px 22px;
+    gap: 36px;
+    padding: 60px 20px;
   }
 
   .heading {
-    font-size: 40px;
+    font-size: 48px;
   }
 
-  .email {
-    font-size: 24px;
+  /* Long email addresses can wrap instead of running off narrow screens. */
+  .links a {
+    overflow-wrap: anywhere;
   }
 }

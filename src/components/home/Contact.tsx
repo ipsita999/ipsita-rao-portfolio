@@ -1,51 +1,46 @@
-import { contact, profile } from '@/content/site';
-import { tileClass } from '@/components/ui/Tile';
+import { contact, profile, type AccentColor } from '@/content/site';
 import Label from '@/components/ui/Label';
+import TextLink from '@/components/ui/TextLink';
+import ContactForm from './ContactForm';
 import CopyEmailButton from './CopyEmailButton';
 import styles from './Contact.module.css';
 
-const LINKS = [
-  { label: 'LinkedIn', href: profile.linkedinUrl },
-  { label: 'GitHub', href: profile.githubUrl },
-  { label: 'Resume', href: profile.resumeUrl },
+const LINKS: { label: string; href: string; color: AccentColor }[] = [
+  { label: 'Connect on LinkedIn ↗', href: profile.linkedinUrl, color: 'accent2' },
+  { label: 'GitHub ↗', href: profile.githubUrl, color: 'accent3' },
+  { label: 'Resume ↗', href: profile.resumeUrl, color: 'accent4' },
 ];
 
-/** Where "Contact" in the nav lands: email first, then the other ways to find me. */
+/**
+ * Where "Contact" in the nav lands. Sits directly on the page background:
+ * ways to reach me on the left, a message form on the right.
+ */
 export default function Contact() {
   return (
-    <section id="contact" className={styles.section} aria-labelledby="contact-heading">
-      <div className={tileClass({ highlight: true, className: `${styles.panel} reveal` })}>
-        <div>
-          <Label className={styles.label}>{contact.label}</Label>
-          <h2 id="contact-heading" className={styles.heading}>
-            {contact.heading}
-          </h2>
-          <p className={styles.text}>{contact.text}</p>
-        </div>
+    <section id="contact" className={`${styles.section} reveal`} aria-labelledby="contact-heading">
+      <div>
+        <Label variant="eyebrow">{contact.label}</Label>
+        <h2 id="contact-heading" className={styles.heading}>
+          {contact.heading} <em>{contact.headingEmphasis}</em>
+        </h2>
+        <p className={styles.text}>{contact.text}</p>
 
-        <div className={styles.actions}>
-          {/* Email: the address is visible (some visitors don't use a mail app),
-              with a button to open their mail app and one to copy it. */}
-          <p className={styles.email}>{profile.email}</p>
-          <div className={styles.emailButtons}>
-            <a href={`mailto:${profile.email}`} className={styles.primaryButton}>
-              Email me
-            </a>
-            <CopyEmailButton email={profile.email} className={styles.secondaryButton} />
-          </div>
-
-          <ul className={styles.links}>
-            {LINKS.map((link) => (
-              <li key={link.label}>
-                <a href={link.href} target="_blank" rel="noopener noreferrer">
-                  {link.label}
-                  <span aria-hidden="true">↗</span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
+        <ul className={styles.links}>
+          <li>
+            <span className={styles.dot} style={{ background: 'var(--accent1)' }} />
+            <a href={`mailto:${profile.email}`}>{profile.email}</a>
+            <CopyEmailButton email={profile.email} />
+          </li>
+          {LINKS.map((link) => (
+            <li key={link.href}>
+              <span className={styles.dot} style={{ background: `var(--${link.color})` }} />
+              <TextLink href={link.href}>{link.label}</TextLink>
+            </li>
+          ))}
+        </ul>
       </div>
+
+      <ContactForm />
     </section>
   );
 }
