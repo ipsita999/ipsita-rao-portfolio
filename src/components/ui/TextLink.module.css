@@ -1,0 +1,10 @@
+/* The underline is a background image that grows from 0 to full width,
+   so it animates smoothly and follows the text color. */
+.link {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1.5px no-repeat;
+  transition: background-size 0.4s;
+}
+
+.link:hover {
+  background-size: 100% 1.5px;
+}

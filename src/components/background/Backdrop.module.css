@@ -1,0 +1,70 @@
+.layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Soft color gradients over the grid. Colors come from the theme. */
+.wash {
+  background: var(--wash);
+}
+
+/* ---- Dark mode only ---------------------------------------------- */
+
+/* Burgundy glow that slowly drifts across the indigo background.
+   It's oversized (inset: -10%) so the edges never show while it moves. */
+.neonGlow {
+  display: var(--neon-display);
+  inset: -10%;
+  z-index: 0;
+  background:
+    radial-gradient(1100px 560px at 28% 11%, rgb(150 30 68 / 0.8), transparent 70%),
+    radial-gradient(800px 460px at 92% 12%, rgb(130 26 62 / 0.7), transparent 70%),
+    radial-gradient(900px 700px at 12% 55%, rgb(130 26 62 / 0.7), transparent 65%),
+    radial-gradient(800px 650px at 88% 30%, rgb(110 22 58 / 0.55), transparent 65%),
+    radial-gradient(1100px 800px at 60% 105%, rgb(150 30 66 / 0.65), transparent 65%),
+    linear-gradient(180deg, transparent 35%, rgb(74 14 38 / 0.55) 100%);
+  animation: drift 22s ease-in-out infinite alternate;
+}
+
+@keyframes drift {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(3%, -2%) scale(1.05);
+  }
+  100% {
+    transform: translate(-3%, 2%) scale(1);
+  }
+}
+
+.fireflies {
+  display: var(--neon-display);
+  z-index: 1;
+  overflow: hidden;
+}
+
+/* Each firefly fades in, floats up and fades out on its own timing. */
+.firefly {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0;
+  animation: float 9s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translate(0, 0);
+    opacity: 0;
+  }
+  20%,
+  80% {
+    opacity: 0.95;
+  }
+  50% {
+    transform: translate(14px, -30px);
+    opacity: 0.5;
+  }
+}

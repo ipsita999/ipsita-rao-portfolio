@@ -1,0 +1,29 @@
+.toggle {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--toggle-border);
+  background: transparent;
+  color: var(--toggle-color);
+  font-size: 16px;
+  text-shadow: var(--toggle-glow);
+  cursor: pointer;
+}
+
+/* Show the moon in light mode (click for dark) and the sun in dark mode. */
+.sun {
+  display: none;
+}
+
+:global(:root[data-theme='dark']) .moon {
+  display: none;
+}
+
+:global(:root[data-theme='dark']) .sun {
+  display: inline;
+}

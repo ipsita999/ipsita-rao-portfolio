@@ -1,0 +1,33 @@
+.window {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: 6px;
+  border: 1px solid rgb(var(--panel-rgb) / 0.18);
+  background: #fff;
+}
+
+.desktopScreen {
+  object-fit: cover;
+  object-position: left top;
+}
+
+.phone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+  border-color: transparent;
+  background: var(--phone-backdrop);
+}
+
+/* Scales to the window's height and draws a phone outline around it. */
+.phoneScreen {
+  width: auto;
+  max-width: 100%;
+  height: 100%;
+  aspect-ratio: 390 / 844;
+  border-radius: 20px;
+  border: 5px solid #1e1418;
+  box-shadow: 0 14px 28px rgb(0 0 0 / 0.35);
+}

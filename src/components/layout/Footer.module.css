@@ -1,0 +1,38 @@
+.footer {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: 30px 40px 60px;
+  border-top: 1px solid rgb(var(--ink-rgb) / 0.25);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 32px;
+}
+
+.title em {
+  color: var(--accent);
+}
+
+.links {
+  display: flex;
+  gap: 24px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+@media (max-width: 760px) {
+  .footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+}

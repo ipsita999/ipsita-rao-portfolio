@@ -1,31 +1,229 @@
-*, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; background: #F4EEE4; }
-html[data-theme='dark'] { background: #1A1433; }
-body { margin: 0; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
-a { color: inherit; text-decoration: none; }
-img { max-width: 100%; }
-:focus-visible { outline: 2px solid #B07F27; outline-offset: 3px; border-radius: 4px; }
-html[data-theme='dark'] :focus-visible { outline-color: #34F5A9; }
+/*
+ * Global styles: theme colors, base element styles and the two entrance
+ * animations used across the page.
+ *
+ * Component-specific styles live next to each component in a *.module.css file.
+ */
+
+/* ------------------------------------------------------------------ */
+/* Theme tokens                                                        */
+/* ------------------------------------------------------------------ */
+
+/*
+ * Colors ending in "-rgb" are space-separated channels, so a component can
+ * pick its own transparency:  color: rgb(var(--ink-rgb) / 0.65);
+ *
+ * Light mode is the default. Dark mode overrides the same variables below,
+ * so components never need to know which theme is active.
+ */
+:root {
+  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-sans: 'Space Grotesk', system-ui, sans-serif;
+  --font-mono: 'Space Mono', ui-monospace, monospace;
+
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --page-width: 1280px;
+  --header-height: 88px; /* matches the sticky header in Header.module.css */
+
+  /* Page */
+  --bg: #f4eee4;
+  --bg-rgb: 244 238 228;
+  --text: #1e1418;
+  --ink-rgb: 30 20 24; /* muted text, borders and grid lines */
+  --wash:
+    radial-gradient(1000px 700px at 85% 10%, rgb(53 87 160 / 0.1), transparent 60%),
+    radial-gradient(900px 700px at 0% 90%, rgb(176 127 39 / 0.1), transparent 60%),
+    linear-gradient(180deg, transparent 60%, #e8decf);
+
+  /* Accents: accent1–4 color the tile dots, card strips and stripes */
+  --accent: #b07f27; /* name dot, italic words, main button, selected ring */
+  --on-accent: #f7f1e6;
+  --label: #3557a0; /* small uppercase labels */
+  --accent1: #3557a0;
+  --accent2: #b07f27;
+  --accent3: #9a2f4a;
+  --accent4: #4f7b5a;
+
+  /* Buttons */
+  --strong-bg: #1e1418; /* Resume button */
+  --strong-text: #f7f1e6;
+  --toggle-border: rgb(30 20 24 / 0.25);
+  --toggle-color: #1e1418;
+  --toggle-glow: none;
+
+  /* Tiles */
+  --tile-bg: rgb(255 255 255 / 0.62);
+  --tile-border: rgb(30 20 24 / 0.18);
+  --tile-shadow: none;
+  --hover-shadow: 0 20px 40px rgb(0 0 0 / 0.35);
+  --selected-glow: 0 20px 40px rgb(0 0 0 / 0.35);
+
+  /* Highlight panel (featured project tile and project details) */
+  --panel-bg: #4a1426;
+  --panel-text: #f7f1e6;
+  --panel-rgb: 245 237 226;
+  --panel-border: transparent;
+  --panel-shadow: none;
+  --panel-link: #f4eee4;
+
+  /* Phone screenshot backdrop */
+  --phone-backdrop:
+    radial-gradient(circle at 30% 20%, rgb(156 200 232 / 0.35), transparent 60%),
+    radial-gradient(circle at 80% 90%, rgb(217 179 106 / 0.3), transparent 60%), #f4eee4;
+
+  /* Cursor-following stripes: dark mode makes them brighter and adds a glow */
+  --stripe-strength: 1;
+  --stripe-glow: 0px;
+
+  /* Decorations that only exist in dark mode */
+  --neon-display: none;
+}
+
+:root[data-theme='dark'] {
+  --bg: #1a1433;
+  --bg-rgb: 26 20 51;
+  --text: #eef2ff;
+  --ink-rgb: 222 228 255;
+  --wash:
+    radial-gradient(1000px 700px at 85% 10%, rgb(52 245 169 / 0.14), transparent 60%),
+    radial-gradient(900px 700px at 0% 90%, rgb(255 143 191 / 0.16), transparent 60%),
+    linear-gradient(180deg, transparent 60%, #1e0816);
+
+  --accent: #ff8fbf;
+  --on-accent: #1e1418;
+  --label: #34f5a9;
+  --accent1: #34f5a9;
+  --accent2: #ff8fbf;
+  --accent3: #aeb8ff;
+  --accent4: #f3e38a;
+
+  --strong-bg: #eef2ff;
+  --strong-text: #1e1418;
+  --toggle-border: rgb(243 227 138 / 0.45);
+  --toggle-color: #f3e38a;
+  --toggle-glow: 0 0 8px rgb(243 227 138 / 0.8);
+
+  --tile-bg: rgb(20 16 44 / 0.62);
+  --tile-border: rgb(222 228 255 / 0.18);
+  --tile-shadow: 0 0 0 1px rgb(52 245 169 / 0.12), 0 0 26px rgb(52 245 169 / 0.06);
+  --selected-glow: 0 0 30px rgb(255 143 191 / 0.45);
+
+  --panel-bg: rgb(20 16 44 / 0.82);
+  --panel-text: #eef2ff;
+  --panel-rgb: 222 228 255;
+  --panel-border: rgb(255 143 191 / 0.55);
+  --panel-shadow: 0 0 22px rgb(255 143 191 / 0.25), inset 0 0 18px rgb(255 143 191 / 0.08);
+  --panel-link: #34f5a9;
+
+  --phone-backdrop:
+    radial-gradient(circle at 30% 20%, rgb(52 245 169 / 0.25), transparent 60%),
+    radial-gradient(circle at 80% 90%, rgb(255 143 191 / 0.3), transparent 60%), #1a1433;
+
+  --stripe-strength: 1.8;
+  --stripe-glow: 14px;
+
+  --neon-display: block;
+}
+
+/* ------------------------------------------------------------------ */
+/* Base                                                                */
+/* ------------------------------------------------------------------ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  /* In-page links (Work, About…) stop just below the sticky header. */
+  scroll-padding-top: calc(var(--header-height) + 16px);
+  background: var(--bg);
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+@media (max-width: 760px) {
+  :root {
+    --header-height: 104px; /* the header wraps to two rows on phones */
+  }
+}
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+  font-family: var(--font-sans);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ------------------------------------------------------------------ */
+/* Shared animations                                                   */
+/* ------------------------------------------------------------------ */
+
+/* Fades and lifts an element in when the page loads. Stagger with animation-delay. */
+.rise {
+  opacity: 0;
+  transform: translateY(22px);
+  animation: rise 1.1s var(--ease-out) forwards;
+}
+
+@keyframes rise {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Reveals an element as it scrolls into view, in browsers that support
+   scroll-driven animations. Other browsers simply show it. */
+@supports (animation-timeline: view()) {
+  .reveal {
+    animation: rise linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 45%;
+  }
+}
+
+/* Respect the visitor's system setting to reduce motion. */
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-}
+  html {
+    scroll-behavior: auto;
+  }
 
-/* Small phones: keep the nav on one row and the hero buttons on one line. */
-@media (max-width: 420px) {
-  html body header nav { gap: 12px !important; flex-wrap: nowrap !important; }
-  html body header nav a[href="/resume.pdf"] { padding: 8px 12px !important; white-space: nowrap; }
-  html body header nav a[href="#lights"] { width: 34px !important; height: 34px !important; flex: none; }
-  #top a[href="#work"]:not(.tile),
-  #top a[href^="mailto:"] { padding: 13px 18px !important; white-space: nowrap; }
-}
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 
-/* Very narrow phones (320–360px). */
-@media (max-width: 360px) {
-  html body header nav { gap: 9px !important; font-size: 12.5px !important; }
-  html body header nav a[href="/resume.pdf"] { padding: 7px 10px !important; }
-  html body header nav a[href="#lights"] { width: 32px !important; height: 32px !important; }
-}
-@media (max-width: 340px) {
-  html body header nav { gap: 7px !important; font-size: 12px !important; }
-  html body header nav a[href="/resume.pdf"] { padding: 6px 9px !important; }
+  .rise {
+    opacity: 1;
+    transform: none;
+  }
 }

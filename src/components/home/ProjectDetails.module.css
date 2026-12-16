@@ -1,0 +1,117 @@
+/* Muted panel text uses --panel-rgb, which is light on both themes' panels. */
+
+/* "section." raises specificity so this padding wins over the base tile padding. */
+section.panel {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 40px;
+  margin-top: 16px;
+  padding: 36px 40px;
+}
+
+.panel .kind {
+  font-size: 11px;
+  opacity: 0.55;
+}
+
+.title {
+  margin: 10px 0 0;
+  font-family: var(--font-serif);
+  font-size: 52px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.summary {
+  margin: 12px 0 0;
+  font-size: 16px;
+  line-height: 1.65;
+  color: rgb(var(--panel-rgb) / 0.8);
+}
+
+.image {
+  margin-top: 16px;
+}
+
+.stack {
+  margin: 14px 0 0;
+  font-size: 13px;
+  color: rgb(var(--panel-rgb) / 0.6);
+}
+
+.links {
+  display: flex;
+  gap: 20px;
+  margin-top: 16px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--panel-link);
+}
+
+/* ---- The problem / My approach / What I learned -------------------- */
+
+/* Each block after the first gets a divider above it. */
+.block + .block {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid rgb(var(--panel-rgb) / 0.15);
+}
+
+.blockHeading {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.blockText {
+  margin: 4px 0 0;
+  font-size: 15px;
+  line-height: 1.65;
+  color: rgb(var(--panel-rgb) / 0.8);
+}
+
+/* ---- Currently working on ----------------------------------------- */
+
+.nextBox {
+  margin-top: 18px;
+  padding: 16px 18px;
+  border-radius: 8px;
+  border: 1px dashed rgb(var(--panel-rgb) / 0.25);
+  background: rgb(var(--panel-rgb) / 0.06);
+}
+
+.nextList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Custom bullet: a small dot in the accent color. */
+.nextList li {
+  display: grid;
+  grid-template-columns: 12px 1fr;
+  gap: 10px;
+  margin-top: 8px;
+  font-size: 14.5px;
+  line-height: 1.5;
+}
+
+.nextList li::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  margin-top: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+@media (max-width: 760px) {
+  section.panel {
+    grid-template-columns: 1fr;
+    padding: 22px;
+  }
+
+  .title {
+    font-size: 36px;
+  }
+}

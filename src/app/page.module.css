@@ -1,0 +1,25 @@
+/*
+ * The page canvas: a two-level graph-paper grid (large 120px squares with
+ * faint 24px squares inside) drawn with background gradients.
+ */
+.page {
+  --grid-strong: rgb(var(--ink-rgb) / 0.13);
+  --grid-faint: rgb(var(--ink-rgb) / 0.05);
+
+  position: relative;
+  min-height: 100vh;
+  /* Trims the decorations at the page edges. "clip" (unlike "hidden") doesn't
+     turn this box into a scroll container, which would break the sticky header. */
+  overflow: clip;
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(var(--grid-strong) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-strong) 1px, transparent 1px),
+    linear-gradient(var(--grid-faint) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-faint) 1px, transparent 1px);
+  background-size:
+    120px 120px,
+    120px 120px,
+    24px 24px,
+    24px 24px;
+}

@@ -1,0 +1,44 @@
+/*
+ * Each band reads its settings from custom properties set in Stripes.tsx:
+ *   --size, --offset, --lag, --opacity, --color
+ * and the cursor position from the parent:  --x, --y
+ */
+.stripes {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.vertical,
+.horizontal {
+  position: absolute;
+  background: var(--color);
+  opacity: calc(var(--opacity) * var(--stripe-strength));
+  box-shadow: 0 0 var(--stripe-glow) var(--color);
+}
+
+.vertical {
+  top: 0;
+  bottom: 0;
+  left: var(--x);
+  width: var(--size);
+  margin-left: var(--offset);
+  transition: left var(--lag) var(--ease-out);
+}
+
+.horizontal {
+  left: 0;
+  right: 0;
+  top: var(--y);
+  height: var(--size);
+  margin-top: var(--offset);
+  transition: top var(--lag) var(--ease-out);
+}
+
+/* Phones: no cursor, so park the vertical bands to the right of the content. */
+@media (max-width: 760px) {
+  .vertical {
+    left: 68%;
+  }
+}

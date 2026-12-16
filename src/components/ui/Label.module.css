@@ -1,0 +1,31 @@
+.label {
+  display: block;
+  font-family: var(--font-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Muted label inside tiles. Inherits color so it works on highlight tiles too. */
+.small {
+  font-size: 10px;
+  opacity: 0.65;
+}
+
+/* Colored label above a heading. */
+.eyebrow {
+  font-size: 11px;
+  color: var(--label);
+}
+
+.withDot {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.dot {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+}
