@@ -7,9 +7,6 @@ import ProjectCard from './ProjectCard';
 import ProjectDetails from './ProjectDetails';
 import styles from './Projects.module.css';
 
-/** Matches the phone breakpoint used in the CSS files. */
-const PHONE_QUERY = '(max-width: 760px)';
-
 /**
  * "Recent projects": a grid of project cards and, below it, a details
  * panel for whichever card is selected.
@@ -23,13 +20,17 @@ export default function Projects() {
   const selectProject = (id: string) => {
     setSelectedId(id);
 
-    // On phones the details panel sits below every card, so scroll to it.
-    // On wider screens it's already in view next to the cards.
-    if (window.matchMedia(PHONE_QUERY).matches) {
-      requestAnimationFrame(() =>
-        detailsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }),
-      );
-    }
+    // The details panel sits below the cards, usually off screen, so bring
+    // it into view; otherwise the click looks like it did nothing.
+    // requestAnimationFrame waits until React has rendered the new project.
+    // Visitors who prefer reduced motion get an instant jump instead of a glide.
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    requestAnimationFrame(() =>
+      detailsRef.current?.scrollIntoView({
+        behavior: prefersReducedMotion ? 'auto' : 'smooth',
+        block: 'start',
+      }),
+    );
   };
 
   return (
